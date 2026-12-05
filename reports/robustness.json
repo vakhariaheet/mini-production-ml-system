@@ -1,0 +1,188 @@
+[
+  {
+    "case": "valid_fraud_transaction",
+    "status": 200,
+    "model_used": "primary",
+    "prob": 1.0,
+    "is_fraud": true,
+    "warnings": [],
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "case": "missing_one_pca_field (omitted)",
+    "status": 200,
+    "model_used": "primary",
+    "prob": 0.9999,
+    "is_fraud": true,
+    "warnings": [
+      "imputed_missing:V7"
+    ],
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "case": "pca_field_null",
+    "status": 200,
+    "model_used": "primary",
+    "prob": 0.2934,
+    "is_fraud": false,
+    "warnings": [
+      "imputed_missing:V14"
+    ],
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "case": "all_pca_fields_missing",
+    "status": 200,
+    "model_used": "primary",
+    "prob": 0.0,
+    "is_fraud": false,
+    "warnings": [
+      "imputed_missing:V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12,V13,V14,V15,V16,V17,V18,V19,V20,V21,V22,V23,V24,V25,V26,V27,V28"
+    ],
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "case": "extreme_outlier_amount_1e8",
+    "status": 200,
+    "model_used": "primary",
+    "prob": 1.0,
+    "is_fraud": true,
+    "warnings": [
+      "clipped_out_of_range:Amount,log_amount"
+    ],
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "case": "extreme_outlier_V14_-1e6",
+    "status": 200,
+    "model_used": "primary",
+    "prob": 1.0,
+    "is_fraud": true,
+    "warnings": [
+      "clipped_out_of_range:V14"
+    ],
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "case": "integer_instead_of_float",
+    "status": 200,
+    "model_used": "primary",
+    "prob": 1.0,
+    "is_fraud": true,
+    "warnings": [],
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "case": "amount_as_string",
+    "status": 422,
+    "error": "Input should be a valid number",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "negative_amount",
+    "status": 422,
+    "error": "Input should be greater than or equal to 0",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "missing_required_Amount",
+    "status": 422,
+    "error": "Field required",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "missing_transaction_id",
+    "status": 422,
+    "error": "Field required",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "unknown_extra_field",
+    "status": 422,
+    "error": "Extra inputs are not permitted",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "magnitude_above_1e9",
+    "status": 422,
+    "error": "Input should be less than or equal to 1000000000",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "NaN_literal",
+    "status": 422,
+    "error": "Input should be a finite number",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "Infinity_literal",
+    "status": 422,
+    "error": "Input should be a finite number",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "malformed_json",
+    "status": 422,
+    "error": "JSON decode error",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "empty_body",
+    "status": 422,
+    "error": "Field required",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "json_array_not_object",
+    "status": 422,
+    "error": "Input should be a valid dictionary or object to extract fields from",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "batch_over_1000_records",
+    "status": 422,
+    "error": "List should have at most 1000 items after validation, not 1001",
+    "expected": 422,
+    "pass": true
+  },
+  {
+    "case": "primary_model_failure (chaos)",
+    "status": 200,
+    "model_used": "fallback_logreg",
+    "prob": 1.0,
+    "is_fraud": true,
+    "warnings": [],
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "case": "primary_and_fallback_failure",
+    "status": 200,
+    "model_used": "rule_based",
+    "prob": 0.002,
+    "is_fraud": false,
+    "warnings": [
+      "degraded:rule_based_amount_cutoff"
+    ],
+    "expected": 200,
+    "pass": true
+  }
+]

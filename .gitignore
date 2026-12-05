@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# raw data is re-downloaded by `python -m src.data_pipeline` (~150 MB)
+data/*.parquet
+data/splits/*.parquet
+reports/batch_predictions*.csv
+reports/MLME_Assignment_*.pdf

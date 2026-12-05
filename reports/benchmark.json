@@ -1,0 +1,133 @@
+{
+  "n_requests": 1000,
+  "host": {
+    "platform": "darwin",
+    "cpu_count": 8,
+    "python": "3.11.17"
+  },
+  "A_single_sequential": {
+    "requests": 1000,
+    "errors": 0,
+    "p50_ms": 2.009,
+    "p95_ms": 2.247,
+    "p99_ms": 2.49,
+    "mean_ms": 2.052,
+    "max_ms": 13.056,
+    "requests_per_sec": 485.8,
+    "records_per_sec": 485.8,
+    "model_used": [
+      "primary"
+    ]
+  },
+  "B_single_concurrent8": {
+    "requests": 1000,
+    "errors": 0,
+    "p50_ms": 16.706,
+    "p95_ms": 23.178,
+    "p99_ms": 26.657,
+    "mean_ms": 16.978,
+    "max_ms": 32.882,
+    "requests_per_sec": 461.8,
+    "records_per_sec": 461.8,
+    "concurrency": 8
+  },
+  "C_batch100": {
+    "requests": 100,
+    "errors": 0,
+    "p50_ms": 7.574,
+    "p95_ms": 11.669,
+    "p99_ms": 14.825,
+    "mean_ms": 8.126,
+    "max_ms": 15.121,
+    "requests_per_sec": 122.7,
+    "records_per_sec": 12269.5,
+    "batch_size": 100
+  },
+  "server_metrics_after_ABC": {
+    "counts": {
+      "model_primary": 12158,
+      "flagged_fraud": 0,
+      "http_200": 2159
+    },
+    "window": 2159,
+    "latency_ms": {
+      "p50": 5.394,
+      "p95": 18.1,
+      "p99": 22.063
+    }
+  },
+  "B4_concurrent8_4workers": {
+    "requests": 1000,
+    "errors": 0,
+    "p50_ms": 6.158,
+    "p95_ms": 12.39,
+    "p99_ms": 14.851,
+    "mean_ms": 6.683,
+    "max_ms": 18.029,
+    "requests_per_sec": 744.7,
+    "records_per_sec": 744.7,
+    "concurrency": 8
+  },
+  "D_fallback_sequential": {
+    "requests": 1000,
+    "errors": 0,
+    "p50_ms": 1.503,
+    "p95_ms": 1.676,
+    "p99_ms": 1.758,
+    "mean_ms": 1.519,
+    "max_ms": 1.919,
+    "requests_per_sec": 655.7,
+    "records_per_sec": 655.7,
+    "model_used": [
+      "fallback_logreg"
+    ]
+  },
+  "D_health": {
+    "status": "degraded",
+    "model_version": "hgb-20261205-171546",
+    "primary_loaded": true,
+    "fallback_loaded": true,
+    "circuit_open": true,
+    "uptime_s": 3.3
+  },
+  "E_ablation_multithread": {
+    "requests": 1000,
+    "errors": 0,
+    "p50_ms": 5.418,
+    "p95_ms": 7.169,
+    "p99_ms": 8.606,
+    "mean_ms": 5.691,
+    "max_ms": 23.593,
+    "requests_per_sec": 175.5,
+    "records_per_sec": 175.5,
+    "model_used": [
+      "primary"
+    ]
+  },
+  "F_in_process_single": {
+    "requests": 1000,
+    "errors": 0,
+    "p50_ms": 1.107,
+    "p95_ms": 1.189,
+    "p99_ms": 1.296,
+    "mean_ms": 1.12,
+    "max_ms": 1.367,
+    "requests_per_sec": 892.8,
+    "records_per_sec": 892.8
+  },
+  "G_batch_cli": {
+    "input": "/Users/vakhariaheet/Downloads/ML/mini-production-ml-system/data/splits/test.parquet",
+    "output": "/Users/vakhariaheet/Downloads/ML/mini-production-ml-system/reports/batch_predictions.csv",
+    "rows_in": 56746,
+    "rows_scored": 56746,
+    "rows_rejected": 0,
+    "flagged_fraud": 60,
+    "model_used": {
+      "primary": 56746
+    },
+    "scoring_seconds": 0.599,
+    "records_per_sec": 94688.8,
+    "wall_seconds": 0.767,
+    "status": "success"
+  }
+}
